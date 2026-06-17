@@ -5,6 +5,10 @@ public class Scheduler {
 
     public static ReentrantLock cafetera =new ReentrantLock();
     public static ReentrantLock cajaRegistradora = new ReentrantLock();
-    public Queue<Producto> prioridadCola= new PriorityQueue<>();
+    public static Queue<Pedido> prioridadCola= new PriorityQueue<>();
+
+    public void agregarPedido(Pedido pedido){
+        prioridadCola.offer(pedido);
+    }
     
 }

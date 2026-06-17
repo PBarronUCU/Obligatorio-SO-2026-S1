@@ -1,6 +1,6 @@
 package com.example;
 import java.util.*;
-public class Pedido {
+public class Pedido implements Comparable<Pedido>{
 
     Cliente cliente;
     public List<Producto> listaProducto;
@@ -24,5 +24,11 @@ public class Pedido {
     public int calcularPrioridad(){
         return 4;
     }
+
+    @Override
+    public int compareTo(Pedido otro) {
+        return Integer.compare(otro.calcularPrioridad(), this.calcularPrioridad());
+    }
+
 
 }
