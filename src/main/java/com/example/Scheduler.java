@@ -5,13 +5,27 @@ public class Scheduler {
 
     public static ReentrantLock cafetera =new ReentrantLock();
     public static ReentrantLock cajaRegistradora = new ReentrantLock();
-    public static Queue<Pedido> prioridadCola= new PriorityQueue<>();
+    private static Queue<Pedido> prioridadCola= new PriorityQueue<>();
 
-    public void agregarPedido(Pedido pedido){
-        prioridadCola.offer(pedido);
+    public static void agregarPedido(Pedido pedido){
+        prioridadCola.add(pedido);
     }
     
-    public Pedido devolverPrimero(){
-        return prioridadCola.poll();
+    public static Pedido devolverPrimero(){
+        Pedido resultado = prioridadCola.poll();
+        for (Pedido pedido : prioridadCola) {
+            pedido.espera++;
+        }
+        recalcularYOrdenar();
+        return resultado;
+    }
+
+    private static void recalcularYOrdenar() {
+        List<Pedido> pedidos = new ArrayList<>(prioridadCola);
+        prioridadCola.clear();
+
+        for (Pedido p : pedidos) {
+            prioridadCola.add(p);
+        }
     }
 }

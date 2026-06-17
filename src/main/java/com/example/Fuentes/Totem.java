@@ -1,13 +1,19 @@
 package com.example.Fuentes;
 
+import java.util.List;
+
+import com.example.Cliente;
 import com.example.IFuentePedido;
+import com.example.Pedido;
+import com.example.Producto;
+import com.example.Scheduler;
 
 public class Totem  implements IFuentePedido{
 
     @Override
-    public void generarPedido() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'generarPedido'");
+    public void generarPedido(Cliente cliente, List<Producto> lista) {
+        Pedido pedido = new Pedido(cliente, this, lista);
+        Scheduler.agregarPedido(pedido);
     }
 
 }

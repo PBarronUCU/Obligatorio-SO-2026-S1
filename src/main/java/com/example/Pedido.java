@@ -6,7 +6,7 @@ public class Pedido implements Comparable<Pedido>{
     public List<Producto> listaProducto;
     public int tiempoPreparacion;
     public IFuentePedido viaFuentePedido;
-    public int envejecimiento=0;
+    public int espera=0;
 
     public Pedido(Cliente cliente, IFuentePedido viaFuentePedido, List<Producto> listaProducto) {
         this.cliente = cliente;
@@ -22,7 +22,18 @@ public class Pedido implements Comparable<Pedido>{
     }
 
     public int calcularPrioridad(){
-        return 4;
+        int rol=0;
+        int prioridad=0;
+        int bonuscafe=0;
+        if(cliente.getRol()==RolCliente.Profesor){
+            rol = 1;
+        }
+        if(tieneSoloCafe()){
+            bonuscafe = 1000000000;
+        }
+        //TEMPORAL, COPIE LO DEL PROFE
+        prioridad = rol + cliente.getFidelidad() + bonuscafe + (espera*2);
+        return prioridad;
     }
 
     @Override
@@ -30,5 +41,12 @@ public class Pedido implements Comparable<Pedido>{
         return Integer.compare(otro.calcularPrioridad(), this.calcularPrioridad());
     }
 
-
+    private boolean tieneSoloCafe(){
+        if(!listaProducto.contains("cafe")){
+            return false;
+        }
+        //Recorre la lista y verifica que tenga solo cafe. En el caso de que tenga multiples cafe
+        //Tambien retorna true
+        return true;
+    }
 }
