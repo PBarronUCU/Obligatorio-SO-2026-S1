@@ -11,4 +11,7 @@ public class Scheduler {
         prioridadCola.offer(pedido);
     }
     
+    public Pedido devolverPrimero(){
+        return prioridadCola.poll();
+    }
 }
