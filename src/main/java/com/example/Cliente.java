@@ -2,6 +2,8 @@ package com.example;
 
 public class Cliente {
     private int id ;
+
+
     private RolCliente rol;
     private int fidelidad =0;
 
@@ -20,5 +22,9 @@ public class Cliente {
 
     public int getFidelidad() {
         return fidelidad;
+    }
+
+    public int getId() {
+        return id;
     }
 }

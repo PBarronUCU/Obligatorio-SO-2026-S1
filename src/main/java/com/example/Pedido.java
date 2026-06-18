@@ -1,14 +1,16 @@
 package com.example;
 import java.util.*;
+import com.example.Fuentes.FuentesEnum;
+
 public class Pedido implements Comparable<Pedido>{
 
     Cliente cliente;
     public List<Producto> listaProducto;
     public int tiempoPreparacion;
-    public IFuentePedido viaFuentePedido;
+    public FuentesEnum viaFuentePedido;
     public int espera=0;
 
-    public Pedido(Cliente cliente, IFuentePedido viaFuentePedido, List<Producto> listaProducto) {
+    public Pedido(Cliente cliente, FuentesEnum viaFuentePedido, List<Producto> listaProducto) {
         this.cliente = cliente;
         this.listaProducto = listaProducto;
         this.viaFuentePedido = viaFuentePedido;
