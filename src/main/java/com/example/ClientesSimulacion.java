@@ -33,6 +33,7 @@ public  class ClientesSimulacion {
         int indice = random.nextInt(0,clientes.size());
         return clientes.get(indice);
     }
-
+    
 }
+
 

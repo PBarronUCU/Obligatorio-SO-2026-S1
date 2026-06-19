@@ -35,6 +35,7 @@ public class Totem  implements IFuentePedido, Runnable{
                     ArrayList<Producto> productosTemp = menu.productosRandom();
                     Thread.sleep(6000);
                     this.generarPedido(clienteTemp, productosTemp);
+                    clienteTemp.aumentarFidelidad();
                     System.out.println("Totem:Generado pedido de: " + clienteTemp.getId()+"cantidad Productos: "+ productosTemp.size());
                     cantidad++;
                 }
