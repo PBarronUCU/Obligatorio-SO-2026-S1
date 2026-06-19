@@ -1,5 +1,6 @@
 package com.example.Fuentes;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,6 +21,7 @@ public class Mostrador  implements IFuentePedido, Runnable{
     @Override
     public void generarPedido(Cliente cliente, List<Producto> lista) {
         Pedido pedido = new Pedido(cliente, FuentesEnum.Mostrador, lista);
+        pedido.tiempoEntraSistema = LocalDateTime.now();
         Scheduler.getInstancia().agregarPedido(pedido);
     }
 

@@ -1,10 +1,12 @@
 package com.example;
 import java.util.concurrent.locks.ReentrantLock;
+import java.time.Duration;
 import java.util.*;
 public class Scheduler {
     private static Scheduler instancia;
     private boolean terminaronGeneradores = false;
     public  ReentrantLock cafetera =new ReentrantLock();
+    public Duration tiempoCafetera = Duration.ZERO;
     public  ReentrantLock accesoCola =new ReentrantLock();
     public  ReentrantLock cajaRegistradora = new ReentrantLock();
     private  Queue<Pedido> prioridadCola= new PriorityQueue<>(31);

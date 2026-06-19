@@ -1,5 +1,8 @@
 package com.example;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
+
 import com.example.Fuentes.FuentesEnum;
 
 public class Barista implements Runnable{
@@ -13,10 +16,15 @@ public class Barista implements Runnable{
             Pedido pedido =scheduler.devolverPrimero();
             scheduler.accesoCola.unlock();
             if(pedido!=null){
+                pedido.tiempoSaleSistema = LocalDateTime.now();
                 if(pedido.requiereCafetera()){
                     scheduler.cafetera.lock();
                     try {
+                        LocalDateTime inicio = LocalDateTime.now();
                         Thread.sleep(pedido.tiempoCafetera()*1000);
+                        LocalDateTime fin = LocalDateTime.now();
+                        Duration dif = Duration.between(inicio, fin);
+                        scheduler.tiempoCafetera= scheduler.tiempoCafetera.plus(dif);
                     } catch (InterruptedException e) {
                     }
                     scheduler.cafetera.unlock();
@@ -31,7 +39,11 @@ public class Barista implements Runnable{
                     } catch (InterruptedException e) {
                     }
                 }
-                System.out.println("Pedido entregado");                
+                Duration esperaPedido = Duration.between(pedido.tiempoEntraSistema, pedido.tiempoSaleSistema);
+                long minuto = esperaPedido.toMinutesPart();
+                long segundos = esperaPedido.toSecondsPart();
+                long mili = esperaPedido.toMillis();
+                System.out.println("Pedido entregado, Tiempo espera en Min: "+ minuto+" En seg: "+ segundos+" milisegundos: "+ mili);                
             }
         }
     }

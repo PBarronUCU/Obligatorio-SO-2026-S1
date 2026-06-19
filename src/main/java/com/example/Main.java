@@ -1,10 +1,14 @@
 package com.example;
+import java.time.Duration;
+import java.time.LocalDateTime;
+
 import com.example.Fuentes.App;
 import com.example.Fuentes.Mostrador;
 import com.example.Fuentes.Totem;
 
 public class Main {
     public static void main(String[] args) {
+        LocalDateTime inicioSimulacion = LocalDateTime.now();
         Scheduler scheduler = Scheduler.getInstancia();
         Thread generado1 = new Thread(new App());
         Thread generado2 = new Thread(new Mostrador());
@@ -35,7 +39,12 @@ public class Main {
             barista3.join();
             barista4.join();
             barista5.join();
-            System.out.println(scheduler.colaVacia());
+            LocalDateTime finSimulacion = LocalDateTime.now();
+            Duration tiempoSim = Duration.between(inicioSimulacion, finSimulacion);
+            Long milisegundosSimulacion = tiempoSim.toMillis();
+            Long milisegundosCafetera = scheduler.tiempoCafetera.toMillis();
+            double porcentajeCafetera = (double) (milisegundosCafetera*100)/milisegundosSimulacion;
+            System.out.println(porcentajeCafetera);
         } catch (Exception e) {
             // TODO: handle exception
         }

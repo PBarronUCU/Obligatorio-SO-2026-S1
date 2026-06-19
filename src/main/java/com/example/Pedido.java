@@ -1,4 +1,5 @@
 package com.example;
+import java.time.LocalDateTime;
 import java.util.*;
 import com.example.Fuentes.FuentesEnum;
 
@@ -9,6 +10,8 @@ public class Pedido implements Comparable<Pedido>{
     public int tiempoPreparacion;
     public FuentesEnum viaFuentePedido;
     public int espera=0;
+    public LocalDateTime tiempoEntraSistema;
+    public LocalDateTime tiempoSaleSistema;
 
     public Pedido(Cliente cliente, FuentesEnum viaFuentePedido, List<Producto> listaProducto) {
         this.cliente = cliente;
