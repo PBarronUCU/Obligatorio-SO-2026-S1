@@ -19,7 +19,7 @@ public class Producto {
         return tiempoPreparacion;
     }
     
-    public boolean isRequiereCafetera() {
+    public boolean getRequiereCafetera() {
         return requiereCafetera;
     }
 

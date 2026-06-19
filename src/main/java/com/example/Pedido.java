@@ -44,11 +44,14 @@ public class Pedido implements Comparable<Pedido>{
     }
 
     private boolean tieneSoloCafe(){
-        if(!listaProducto.contains("cafe")){
+        if(listaProducto.isEmpty()){
             return false;
         }
-        //Recorre la lista y verifica que tenga solo cafe. En el caso de que tenga multiples cafe
-        //Tambien retorna true
+        for(Producto producto : listaProducto){
+            if(!producto.getRequiereCafetera()){
+                return false;
+            }
+        }
         return true;
     }
 }
