@@ -2,7 +2,7 @@ package com.example;
 
 public class Producto {
     private String nombreProducto;
-    private int tiempoPreparacion;
+    private int tiempoPreparacion; //En segundos
     private boolean requiereCafetera;
 
     public Producto(String nombreProducto, int tiempoPreparacion,boolean cafetra) {

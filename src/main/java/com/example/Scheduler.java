@@ -3,7 +3,9 @@ import java.util.concurrent.locks.ReentrantLock;
 import java.util.*;
 public class Scheduler {
     private static Scheduler instancia;
+    private boolean terminaronGeneradores = false;
     public  ReentrantLock cafetera =new ReentrantLock();
+    public  ReentrantLock accesoCola =new ReentrantLock();
     public  ReentrantLock cajaRegistradora = new ReentrantLock();
     private  Queue<Pedido> prioridadCola= new PriorityQueue<>(31);
 
@@ -19,7 +21,12 @@ public class Scheduler {
     }    
 
     public  void agregarPedido(Pedido pedido){
+        accesoCola.lock();
+        try{
         prioridadCola.add(pedido);
+        }finally{
+            accesoCola.unlock();
+        }
     }
     
     public  Pedido devolverPrimero(){
@@ -33,16 +40,39 @@ public class Scheduler {
 
     private  void recalcularYOrdenar() {
         List<Pedido> pedidos = new ArrayList<>(prioridadCola);
+        accesoCola.lock();
         prioridadCola.clear();
-
         for (Pedido p : pedidos) {
             prioridadCola.add(p);
         }
+        accesoCola.unlock();
     }
 
     public  void printearCola(){
         for (Pedido pedido : prioridadCola) {
             System.out.println(pedido.cliente.getId());
         }
+    }
+
+    public boolean colaVacia(){
+        return prioridadCola.isEmpty();
+    }
+
+    public void marcarGeneradoresTerminados(){
+        accesoCola.lock();
+        try {
+            terminaronGeneradores= true;
+        } finally {
+            accesoCola.unlock();
+        }     
+    }
+
+    public boolean getTerminaronGeneradores(){
+        accesoCola.lock();
+        try {
+            return terminaronGeneradores;
+        } finally {
+            accesoCola.unlock();
+        }        
     }
 }

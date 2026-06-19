@@ -54,4 +54,23 @@ public class Pedido implements Comparable<Pedido>{
         }
         return true;
     }
+
+    public boolean requiereCafetera(){
+        for(Producto producto : listaProducto){
+            if(producto.getRequiereCafetera()){
+                return true;
+            }
+        }
+        return false;        
+    }
+
+    public int tiempoCafetera(){
+        int resultado = 0;
+        for(Producto producto : listaProducto){
+            if(producto.getRequiereCafetera()){
+                resultado+= producto.getTiempoPreparacion();
+            }
+        }    
+        return resultado;    
+    }
 }
