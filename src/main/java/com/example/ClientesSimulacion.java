@@ -6,10 +6,19 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public  class ClientesSimulacion {
+    private static ClientesSimulacion instancia;
     public ArrayList<Cliente> clientes;
 
-    public ClientesSimulacion(){
+    private ClientesSimulacion(){
         this.clientes = new ArrayList<>();
+        inicializarClientes();
+    }
+
+    public static ClientesSimulacion getInstancia(){
+        if(instancia == null){
+            instancia = new ClientesSimulacion();
+        }
+        return instancia;        
     }
 
     public void inicializarClientes(){

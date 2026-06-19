@@ -5,7 +5,7 @@ import com.example.Fuentes.Totem;
 
 public class Main {
     public static void main(String[] args) {
-        Scheduler scheduler = new Scheduler();
+        Scheduler scheduler = Scheduler.getInstancia();
         Thread generado1 = new Thread(new App());
         Thread generado2 = new Thread(new Mostrador());
         Thread generado3 = new Thread(new Totem());
@@ -17,7 +17,7 @@ public class Main {
             generado1.join();
             generado2.join();
             generado3.join();
-            Scheduler.printearCola();
+            scheduler.printearCola();
         } catch (Exception e) {
             // TODO: handle exception
         }

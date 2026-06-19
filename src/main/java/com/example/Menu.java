@@ -6,11 +6,19 @@ import com.example.Producto;
 
 public class Menu {
     public ArrayList<Producto> menu;
+    private static Menu instancia;
 
-    public Menu(){
+    private Menu(){
         this.menu = new ArrayList<Producto>();
+        inicializarMenu();
     };
 
+    public static Menu getInstancia(){
+        if(instancia == null){
+            instancia = new Menu();
+        }
+        return instancia;
+    }
 
     public  ArrayList<Producto> productosRandom(){
         Random random1 = new Random();
@@ -25,11 +33,16 @@ public class Menu {
     }
 
     public void inicializarMenu(){
-        menu.add(new Producto("Cafe", 2));
-        menu.add(new Producto("Sandwich", 5));
-        menu.add(new Producto("Agua",1));
-        menu.add(new Producto("Mani Japones",3));
+        menu.add(new Producto("Cafe", 2, true));
+        menu.add(new Producto("Sandwich", 5, false));
+        menu.add(new Producto("Agua",1, false));
+        menu.add(new Producto("Mani Japones",3, false));
+        menu.add(new Producto("Expreso",2, true));
+        menu.add(new Producto("Cortado",2, true));
+        menu.add(new Producto("Mileanesa",10, false));
+
         
+       
         
     }
 

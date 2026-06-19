@@ -12,26 +12,24 @@ import com.example.Producto;
 import com.example.Scheduler;
 
 public class Totem  implements IFuentePedido, Runnable{
-    private Menu menu;
-    private ClientesSimulacion cs;
+
 
     public Totem(){
-        this.menu = new Menu();
-        menu.inicializarMenu();
-        this.cs = new ClientesSimulacion();
-        cs.inicializarClientes();         
+
     }
 
     @Override
     public void generarPedido(Cliente cliente, List<Producto> lista) {
         Pedido pedido = new Pedido(cliente, FuentesEnum.Totem, lista);
-        Scheduler.agregarPedido(pedido);
+        Scheduler.getInstancia().agregarPedido(pedido);
     }
 
     @Override
     public void run() {
             try{
-                int cantidad = 0;
+                ClientesSimulacion cs = ClientesSimulacion.getInstancia();
+                Menu menu = Menu.getInstancia();                
+                int cantidad = 0; 
                 while (cantidad<10) {
                     Cliente clienteTemp = cs.clienteRandom();
                     ArrayList<Producto> productosTemp = menu.productosRandom();

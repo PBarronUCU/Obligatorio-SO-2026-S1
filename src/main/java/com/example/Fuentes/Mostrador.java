@@ -12,25 +12,22 @@ import com.example.Producto;
 import com.example.Scheduler;
 
 public class Mostrador  implements IFuentePedido, Runnable{
-    private Menu menu;
-    private ClientesSimulacion cs;
 
     public Mostrador(){
-        this.menu = new Menu();
-        menu.inicializarMenu();
-        this.cs = new ClientesSimulacion();
-        cs.inicializarClientes();        
+   
     }
 
     @Override
     public void generarPedido(Cliente cliente, List<Producto> lista) {
         Pedido pedido = new Pedido(cliente, FuentesEnum.Mostrador, lista);
-        Scheduler.agregarPedido(pedido);
+        Scheduler.getInstancia().agregarPedido(pedido);
     }
 
     @Override
     public void run() {
             try{
+                ClientesSimulacion cs = ClientesSimulacion.getInstancia();
+                Menu menu = Menu.getInstancia();                
                 int cantidad = 0;
                 while (cantidad<10) {
                     Cliente clienteTemp = cs.clienteRandom();
