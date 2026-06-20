@@ -43,11 +43,14 @@ public class Scheduler {
     private  void recalcularYOrdenar() {
         List<Pedido> pedidos = new ArrayList<>(prioridadCola);
         accesoCola.lock();
+        try{
         prioridadCola.clear();
         for (Pedido p : pedidos) {
             prioridadCola.add(p);
         }
+        } finally{
         accesoCola.unlock();
+        }
     }
 
     public  void printearCola(){

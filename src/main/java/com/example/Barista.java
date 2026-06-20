@@ -13,8 +13,12 @@ public class Barista implements Runnable{
         Scheduler scheduler = Scheduler.getInstancia();
         while (!scheduler.getTerminaronGeneradores() || !scheduler.colaVacia())  {
             scheduler.accesoCola.lock();
-            Pedido pedido =scheduler.devolverPrimero();
+            Pedido pedido;
+            try{
+            pedido =scheduler.devolverPrimero();
+            }finally{
             scheduler.accesoCola.unlock();
+            }
             if(pedido!=null){
                 pedido.tiempoSaleSistema = LocalDateTime.now();
                 if(pedido.requiereCafetera()){
@@ -26,8 +30,9 @@ public class Barista implements Runnable{
                         Duration dif = Duration.between(inicio, fin);
                         scheduler.setTiempoCafetera(scheduler.getTiempoCafetera().plus(dif));
                     } catch (InterruptedException e) {
-                    }
+                    } finally{
                     scheduler.cafetera.unlock();
+                    }
                 }
                 try {
                     Thread.sleep((pedido.obtenerTiempoTotal()-pedido.tiempoCafetera())*1000);
