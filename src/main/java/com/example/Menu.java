@@ -2,7 +2,6 @@ package com.example;
 //Lista de productos disponibles, es auxiliar para realizar la simulacion.
 import java.util.ArrayList;
 import java.util.Random;
-import com.example.Producto;
 
 public class Menu {
     public ArrayList<Producto> menu;
