@@ -1,5 +1,7 @@
 package com.example;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
@@ -45,10 +47,23 @@ public class Barista implements Runnable{
                     }
                 }
                 Duration esperaPedido = Duration.between(pedido.tiempoEntraSistema, pedido.tiempoSaleSistema);
-                long minuto = esperaPedido.toMinutesPart();
-                long segundos = esperaPedido.toSecondsPart();
+                scheduler.setEsperaSistema(scheduler.getEsperaSistema().plus(esperaPedido));
                 long mili = esperaPedido.toMillis();
-                System.out.println("Pedido entregado, Espera-Min: "+ minuto+" Seg: "+ segundos+" Miliseg: "+ mili);                
+                System.out.println("Pedido entregado, Espera en miliseg= "+ mili);          
+                scheduler.llaveArchivo.lock();
+                try{
+                    FileWriter fw = new FileWriter("src/main/resources/metricaSimRandom.txt", true);
+                    fw.write("Pedido de " + pedido.cliente.getNombre().toUpperCase()
+                    + " Rol: " + pedido.cliente.getRol().toString().toUpperCase()
+                    + " espera salida sistema= " + mili +" miliseg "
+                    + pedido.listadoProductos()
+                    + System.lineSeparator());
+                    fw.close();                    
+                }catch (IOException e){
+                    System.out.println(e.getMessage());
+                }finally{
+                    scheduler.llaveArchivo.unlock();
+                }  
             }
         }
     }

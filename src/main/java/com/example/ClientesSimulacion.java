@@ -22,9 +22,11 @@ public  class ClientesSimulacion {
     }
 
     public void inicializarClientes(){
-        clientes.add(new Cliente(0, RolCliente.Profesor));
-        clientes.add(new Cliente(1, RolCliente.Alumno));
-        clientes.add(new Cliente(2, RolCliente.Alumno));
+        clientes.add(new Cliente(0, RolCliente.Profesor,"Patricio"));
+        clientes.add(new Cliente(1, RolCliente.Alumno,"Joaquin"));
+        clientes.add(new Cliente(2, RolCliente.Alumno,"Bruno"));
+        clientes.add(new Cliente(3, RolCliente.Profesor,"Beltrame"));
+
 
     }
 

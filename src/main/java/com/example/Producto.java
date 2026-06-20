@@ -11,7 +11,7 @@ public class Producto {
         this.requiereCafetera = cafetra;
     }
 
-    public String getNombreProducto() {
+    public String getNombre() {
         return nombreProducto;
     }
 

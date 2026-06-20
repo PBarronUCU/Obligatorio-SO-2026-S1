@@ -76,4 +76,14 @@ public class Pedido implements Comparable<Pedido>{
         }    
         return resultado;    
     }
+
+    public String listadoProductos(){
+        StringBuffer sb = new StringBuffer("{");
+        for (Producto p : listaProducto) {
+            sb.append(" ");
+            sb.append(p.getNombre());
+        }
+        sb.append(" }");
+        return sb.toString();
+    }
 }

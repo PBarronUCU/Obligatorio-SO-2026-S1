@@ -1,4 +1,6 @@
 package com.example;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
@@ -8,6 +10,12 @@ import com.example.Fuentes.Totem;
 
 public class Main {
     public static void main(String[] args) {
+        try {
+            FileWriter fw = new FileWriter("src/main/resources/metricaSimRandom.txt", false);
+            fw.close();
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
         LocalDateTime inicioSimulacion = LocalDateTime.now();
         Scheduler scheduler = Scheduler.getInstancia();
         Thread generado1 = new Thread(new App());
@@ -45,8 +53,15 @@ public class Main {
             Long milisegundosCafetera = scheduler.getTiempoCafetera().toMillis();
             double porcentajeCafetera = (double) (milisegundosCafetera*100)/milisegundosSimulacion;
             System.out.println(porcentajeCafetera);
+            Duration esperaSalidaSistema = scheduler.getEsperaSistema();
+            double promedioEsperaSistema = (double) esperaSalidaSistema.toMillis()/30;
+            FileWriter fw2 = new FileWriter("src/main/resources/metricaSimRandom.txt", true);
+            fw2.write("-porcentaje de cafetera usada= "+ porcentajeCafetera + "\n"
+                + "-promedio espera sistema= "+ promedioEsperaSistema +" miliseg"
+                + System.lineSeparator());
+            fw2.close();
         } catch (Exception e) {
-            // TODO: handle exception
+            System.out.println(e.getMessage());
         }
 
 

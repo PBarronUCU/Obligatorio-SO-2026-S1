@@ -1,15 +1,20 @@
 package com.example;
 import java.util.concurrent.locks.ReentrantLock;
+
+
 import java.time.Duration;
 import java.util.*;
 public class Scheduler {
     private static Scheduler instancia;
     private boolean terminaronGeneradores = false;
-    public  ReentrantLock cafetera =new ReentrantLock();
     private Duration tiempoCafetera = Duration.ZERO;
+    private Duration esperaSistema = Duration.ZERO;
+    private  Queue<Pedido> prioridadCola= new PriorityQueue<>(31);
+    public  ReentrantLock cafetera =new ReentrantLock();
+    public  ReentrantLock llaveArchivo = new ReentrantLock();
     public  ReentrantLock accesoCola =new ReentrantLock();
     public  ReentrantLock cajaRegistradora = new ReentrantLock();
-    private  Queue<Pedido> prioridadCola= new PriorityQueue<>(31);
+
 
     private Scheduler(){
 
@@ -87,4 +92,11 @@ public class Scheduler {
     public void setTiempoCafetera(Duration tiempoCafetera) {
         this.tiempoCafetera = tiempoCafetera;
     }    
+
+    public Duration getEsperaSistema(){
+        return esperaSistema;
+    }
+    public void setEsperaSistema(Duration esperaSistema){
+        this.esperaSistema = esperaSistema;
+    }
 }
