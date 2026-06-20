@@ -38,7 +38,7 @@ public  class App implements IFuentePedido, Runnable {
                     Thread.sleep(5000);
                     this.generarPedido(clienteTemp, productosTemp);
                     clienteTemp.aumentarFidelidad();
-                    System.out.println("App:Generado pedido de: " + clienteTemp.getId()+"cantidad Productos: "+ productosTemp.size());
+                    System.out.println("App:Generado pedido de: " + clienteTemp.getId()+", cantidad Productos: "+ productosTemp.size());
                     cantidad ++;
                 }
                   

@@ -24,7 +24,7 @@ public class Barista implements Runnable{
                         Thread.sleep(pedido.tiempoCafetera()*1000);
                         LocalDateTime fin = LocalDateTime.now();
                         Duration dif = Duration.between(inicio, fin);
-                        scheduler.tiempoCafetera= scheduler.tiempoCafetera.plus(dif);
+                        scheduler.setTiempoCafetera(scheduler.getTiempoCafetera().plus(dif));
                     } catch (InterruptedException e) {
                     }
                     scheduler.cafetera.unlock();
@@ -43,7 +43,7 @@ public class Barista implements Runnable{
                 long minuto = esperaPedido.toMinutesPart();
                 long segundos = esperaPedido.toSecondsPart();
                 long mili = esperaPedido.toMillis();
-                System.out.println("Pedido entregado, Tiempo espera en Min: "+ minuto+" En seg: "+ segundos+" milisegundos: "+ mili);                
+                System.out.println("Pedido entregado, Espera-Min: "+ minuto+" Seg: "+ segundos+" Miliseg: "+ mili);                
             }
         }
     }

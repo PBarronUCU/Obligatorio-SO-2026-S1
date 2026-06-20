@@ -6,7 +6,7 @@ public class Scheduler {
     private static Scheduler instancia;
     private boolean terminaronGeneradores = false;
     public  ReentrantLock cafetera =new ReentrantLock();
-    public Duration tiempoCafetera = Duration.ZERO;
+    private Duration tiempoCafetera = Duration.ZERO;
     public  ReentrantLock accesoCola =new ReentrantLock();
     public  ReentrantLock cajaRegistradora = new ReentrantLock();
     private  Queue<Pedido> prioridadCola= new PriorityQueue<>(31);
@@ -77,4 +77,11 @@ public class Scheduler {
             accesoCola.unlock();
         }        
     }
+
+    public Duration getTiempoCafetera() {
+        return tiempoCafetera;
+    }    
+    public void setTiempoCafetera(Duration tiempoCafetera) {
+        this.tiempoCafetera = tiempoCafetera;
+    }    
 }

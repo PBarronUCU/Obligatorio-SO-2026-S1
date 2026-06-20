@@ -42,7 +42,7 @@ public class Main {
             LocalDateTime finSimulacion = LocalDateTime.now();
             Duration tiempoSim = Duration.between(inicioSimulacion, finSimulacion);
             Long milisegundosSimulacion = tiempoSim.toMillis();
-            Long milisegundosCafetera = scheduler.tiempoCafetera.toMillis();
+            Long milisegundosCafetera = scheduler.getTiempoCafetera().toMillis();
             double porcentajeCafetera = (double) (milisegundosCafetera*100)/milisegundosSimulacion;
             System.out.println(porcentajeCafetera);
         } catch (Exception e) {
