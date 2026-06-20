@@ -35,7 +35,7 @@ public class Menu {
         menu.add(new Producto("Cafe", 2, true));
         menu.add(new Producto("Sandwich", 5, false));
         menu.add(new Producto("Agua",1, false));
-        menu.add(new Producto("Mani Japones",3, false));
+        menu.add(new Producto("Mani_Japones",3, false));
         menu.add(new Producto("Expreso",2, true));
         menu.add(new Producto("Cortado",2, true));
         menu.add(new Producto("Milanesa",10, false));
