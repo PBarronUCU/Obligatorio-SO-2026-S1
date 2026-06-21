@@ -32,10 +32,10 @@ public class Pedido implements Comparable<Pedido>{
         int prioridad=0;
         int bonuscafe=0;
         if(cliente.getRol()==RolCliente.Profesor){
-            rol = 1;
+            rol = 5;
         }
         if(tieneSoloCafe()){
-            bonuscafe = 1000000000;
+            bonuscafe = 100;
         }
         //TEMPORAL, COPIE LO DEL PROFE
         prioridad = rol + cliente.getFidelidad() + bonuscafe + (espera*2);

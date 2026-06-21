@@ -38,7 +38,7 @@ public class Totem  implements IFuentePedido, Runnable{
                     Thread.sleep(6000);
                     this.generarPedido(clienteTemp, productosTemp);
                     clienteTemp.aumentarFidelidad();
-                    System.out.println("Totem:Generado pedido de: " + clienteTemp.getId()+", cantidad Productos: "+ productosTemp.size());
+                    System.out.println("Totem:Generado pedido de: " + clienteTemp.getNombre()+", cantidad Productos: "+ productosTemp.size());
                     cantidad++;
                 }
                    

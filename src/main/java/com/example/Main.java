@@ -65,7 +65,8 @@ public class Main {
             fw2.write("-porcentaje de cafetera usada= "+ porcentajeCafetera + "\n"
                 + "-promedio espera en cola total= "+ promedioEsperaSistema +" miliseg \n"
                 + "-promedio espera en cola profes="+ promedioEsperaProfeCola+ " miliseg \n"
-                + "-promedio espera pedido total= "+ promedioEsperaTotal +" seg"
+                + "-promedio espera pedido total= "+ promedioEsperaTotal +" seg\n"
+                + "-pedidos que superan el umbral de espera(60s)= " + scheduler.getContadorUmbral()
                 + System.lineSeparator());
             fw2.close();
         } catch (Exception e) {

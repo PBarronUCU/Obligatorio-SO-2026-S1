@@ -9,12 +9,10 @@ public class Scheduler {
     private boolean terminaronGeneradores = false;
     private Duration tiempoCafetera = Duration.ZERO;
     private Duration esperaSistema = Duration.ZERO;
-
+    private Duration umbralEsperaCola = Duration.ofSeconds(60);
     private Duration esperaTotal = Duration.ZERO;
-    
+    private int contadorUmbral = 0;
     private int cantidadPedidosProfe=0;
-    
-
     private Duration esperaProfe = Duration.ZERO;
     
 
@@ -131,5 +129,17 @@ public class Scheduler {
 
     public void setEsperaProfe(Duration esperaProfe) {
         this.esperaProfe = esperaProfe;
+    }
+
+    public void compararUmbral(Duration esperaColaPedido){
+        int comparacion;
+        comparacion = umbralEsperaCola.compareTo(esperaColaPedido);
+        if (comparacion<=0){
+            this.contadorUmbral++;
+        }
+    }
+
+    public int getContadorUmbral() {
+        return contadorUmbral;
     }
 }

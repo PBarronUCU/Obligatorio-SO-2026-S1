@@ -37,7 +37,7 @@ public class Mostrador  implements IFuentePedido, Runnable{
                     Thread.sleep(8000);
                     this.generarPedido(clienteTemp, productosTemp);
                     clienteTemp.aumentarFidelidad();                    
-                    System.out.println("Mostrador:Generado pedido de: " + clienteTemp.getId()+", cantidad Productos: "+ productosTemp.size());                    
+                    System.out.println("Mostrador:Generado pedido de: " + clienteTemp.getNombre()+", cantidad Productos: "+ productosTemp.size());                    
                     cantidad++;
                 }
                    

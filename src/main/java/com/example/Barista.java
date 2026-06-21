@@ -57,7 +57,7 @@ public class Barista implements Runnable{
                 Duration esperaPedidoCola = Duration.between(pedido.tiempoEntraCola, pedido.tiempoSaleCola);
                 scheduler.setEsperaSistema(scheduler.getEsperaSistema().plus(esperaPedidoCola));
                 long mili = esperaPedidoCola.toMillis();
-
+                scheduler.compararUmbral(esperaPedidoCola);
 
                 Duration esperaColaProfe=Duration.ZERO;
                 if(pedido.cliente.getRol()==RolCliente.Profesor){
@@ -65,11 +65,11 @@ public class Barista implements Runnable{
                     scheduler.setEsperaProfe(scheduler.getEsperaProfe().plus(esperaColaProfe));
                     
                 }
-                long miliProf = esperaPedidoCola.toMillis();
                 Duration esperaPedidoTotal= Duration.between(pedido.tiempoEntraCola, pedido.tiempoEntrega);
                 scheduler.setEsperaTotal(scheduler.getEsperaTotal().plus(esperaPedidoTotal));
                 long seg = esperaPedidoTotal.toSeconds();
-                System.out.println("Pedido entregado, Espera en cola miliseg= "+ mili+", Espera total: "+ seg+" segundos");   
+                String listadoPedido = pedido.listadoProductos();
+                System.out.println("Pedido de "+ pedido.cliente.getRol()+", Espera en cola miliseg= "+ mili+", Espera total: "+ seg+" segundos "+ listadoPedido);   
 
                 scheduler.llaveArchivo.lock();
                 try{
@@ -78,7 +78,7 @@ public class Barista implements Runnable{
                     + " Rol: " + pedido.cliente.getRol().toString().toUpperCase()
                     + " Espera en la cola: " + mili +" miliseg,"
                     + " Espera total:" + seg + "segundos"
-                    + pedido.listadoProductos()
+                    + listadoPedido
                     + System.lineSeparator());
                     fw.close();                    
                 }catch (IOException e){
