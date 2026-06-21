@@ -22,7 +22,13 @@ public class Barista implements Runnable{
             scheduler.accesoCola.unlock();
             }
             if(pedido!=null){
-                pedido.tiempoSaleSistema = LocalDateTime.now();
+                pedido.tiempoSaleCola = LocalDateTime.now();
+
+                if(pedido.cliente.getRol()==RolCliente.Profesor){
+                    scheduler.setCantidadPedidosProfe(scheduler.getCantidadPedidosProfe()+1);
+                    
+                }
+
                 if(pedido.requiereCafetera()){
                     scheduler.cafetera.lock();
                     try {
@@ -46,16 +52,32 @@ public class Barista implements Runnable{
                     } catch (InterruptedException e) {
                     }
                 }
-                Duration esperaPedido = Duration.between(pedido.tiempoEntraSistema, pedido.tiempoSaleSistema);
-                scheduler.setEsperaSistema(scheduler.getEsperaSistema().plus(esperaPedido));
-                long mili = esperaPedido.toMillis();
-                System.out.println("Pedido entregado, Espera en miliseg= "+ mili);          
+                pedido.tiempoEntrega = LocalDateTime.now();
+
+                Duration esperaPedidoCola = Duration.between(pedido.tiempoEntraCola, pedido.tiempoSaleCola);
+                scheduler.setEsperaSistema(scheduler.getEsperaSistema().plus(esperaPedidoCola));
+                long mili = esperaPedidoCola.toMillis();
+
+
+                Duration esperaColaProfe=Duration.ZERO;
+                if(pedido.cliente.getRol()==RolCliente.Profesor){
+                    esperaColaProfe= Duration.between(pedido.tiempoEntraCola, pedido.tiempoSaleCola);
+                    scheduler.setEsperaProfe(scheduler.getEsperaProfe().plus(esperaColaProfe));
+                    
+                }
+                long miliProf = esperaPedidoCola.toMillis();
+                Duration esperaPedidoTotal= Duration.between(pedido.tiempoEntraCola, pedido.tiempoEntrega);
+                scheduler.setEsperaTotal(scheduler.getEsperaTotal().plus(esperaPedidoTotal));
+                long seg = esperaPedidoTotal.toSeconds();
+                System.out.println("Pedido entregado, Espera en cola miliseg= "+ mili+", Espera total: "+ seg+" segundos");   
+
                 scheduler.llaveArchivo.lock();
                 try{
                     FileWriter fw = new FileWriter("src/main/resources/metricaSimRandom.txt", true);
                     fw.write("Pedido de " + pedido.cliente.getNombre().toUpperCase()
                     + " Rol: " + pedido.cliente.getRol().toString().toUpperCase()
-                    + " espera salida sistema= " + mili +" miliseg "
+                    + " Espera en la cola: " + mili +" miliseg,"
+                    + " Espera total:" + seg + "segundos"
                     + pedido.listadoProductos()
                     + System.lineSeparator());
                     fw.close();                    

@@ -9,7 +9,16 @@ public class Scheduler {
     private boolean terminaronGeneradores = false;
     private Duration tiempoCafetera = Duration.ZERO;
     private Duration esperaSistema = Duration.ZERO;
-    private  Queue<Pedido> prioridadCola= new PriorityQueue<>(31);
+
+    private Duration esperaTotal = Duration.ZERO;
+    
+    private int cantidadPedidosProfe=0;
+    
+
+    private Duration esperaProfe = Duration.ZERO;
+    
+
+    private Queue<Pedido> prioridadCola= new PriorityQueue<>(31);
     public  ReentrantLock cafetera =new ReentrantLock();
     public  ReentrantLock llaveArchivo = new ReentrantLock();
     public  ReentrantLock accesoCola =new ReentrantLock();
@@ -98,5 +107,29 @@ public class Scheduler {
     }
     public void setEsperaSistema(Duration esperaSistema){
         this.esperaSistema = esperaSistema;
+    }
+
+    public Duration getEsperaTotal() {
+        return esperaTotal;
+    }
+
+    public void setEsperaTotal(Duration esperaTotal) {
+        this.esperaTotal = esperaTotal;
+    }
+
+    public int getCantidadPedidosProfe() {
+        return cantidadPedidosProfe;
+    }
+
+    public void setCantidadPedidosProfe(int cantidadPedidosProfe) {
+        this.cantidadPedidosProfe = cantidadPedidosProfe;
+    }
+
+    public Duration getEsperaProfe() {
+        return esperaProfe;
+    }
+
+    public void setEsperaProfe(Duration esperaProfe) {
+        this.esperaProfe = esperaProfe;
     }
 }

@@ -21,7 +21,7 @@ public  class App implements IFuentePedido, Runnable {
     @Override
     public  void generarPedido(Cliente cliente, List<Producto> lista) {
         Pedido pedido = new Pedido(cliente, FuentesEnum.App, lista);
-        pedido.tiempoEntraSistema = LocalDateTime.now();
+        pedido.tiempoEntraCola = LocalDateTime.now();
         Scheduler.getInstancia().agregarPedido(pedido);
         
     }

@@ -22,7 +22,7 @@ public class Totem  implements IFuentePedido, Runnable{
     @Override
     public void generarPedido(Cliente cliente, List<Producto> lista) {
         Pedido pedido = new Pedido(cliente, FuentesEnum.Totem, lista);
-        pedido.tiempoEntraSistema = LocalDateTime.now();
+        pedido.tiempoEntraCola = LocalDateTime.now();
         Scheduler.getInstancia().agregarPedido(pedido);
     }
 

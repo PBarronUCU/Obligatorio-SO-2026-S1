@@ -10,8 +10,9 @@ public class Pedido implements Comparable<Pedido>{
     public int tiempoPreparacion;
     public FuentesEnum viaFuentePedido;
     public int espera=0;
-    public LocalDateTime tiempoEntraSistema;
-    public LocalDateTime tiempoSaleSistema;
+    public LocalDateTime tiempoEntraCola;
+    public LocalDateTime tiempoSaleCola;
+    public LocalDateTime tiempoEntrega;
 
     public Pedido(Cliente cliente, FuentesEnum viaFuentePedido, List<Producto> listaProducto) {
         this.cliente = cliente;

@@ -53,11 +53,19 @@ public class Main {
             Long milisegundosCafetera = scheduler.getTiempoCafetera().toMillis();
             double porcentajeCafetera = (double) (milisegundosCafetera*100)/milisegundosSimulacion;
             System.out.println(porcentajeCafetera);
-            Duration esperaSalidaSistema = scheduler.getEsperaSistema();
-            double promedioEsperaSistema = (double) esperaSalidaSistema.toMillis()/30;
+            Duration esperaSalidaCola = scheduler.getEsperaSistema();
+            double promedioEsperaSistema = (double) esperaSalidaCola.toMillis()/30;
+
+            double promedioEsperaProfeCola=(double)scheduler.getEsperaProfe().toMillis()/scheduler.getCantidadPedidosProfe();
+
+            Duration esperaSalidaTotal= scheduler.getEsperaTotal();
+            double promedioEsperaTotal = (double) esperaSalidaTotal.toSeconds()/30;
+        
             FileWriter fw2 = new FileWriter("src/main/resources/metricaSimRandom.txt", true);
             fw2.write("-porcentaje de cafetera usada= "+ porcentajeCafetera + "\n"
-                + "-promedio espera sistema= "+ promedioEsperaSistema +" miliseg"
+                + "-promedio espera en cola total= "+ promedioEsperaSistema +" miliseg \n"
+                + "-promedio espera en cola profes="+ promedioEsperaProfeCola+ " miliseg \n"
+                + "-promedio espera pedido total= "+ promedioEsperaTotal +" seg"
                 + System.lineSeparator());
             fw2.close();
         } catch (Exception e) {
