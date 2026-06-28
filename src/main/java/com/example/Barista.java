@@ -53,7 +53,9 @@ public class Barista implements Runnable{
                     }
                 }
                 pedido.tiempoEntrega = LocalDateTime.now();
-
+                //El tiempo de esperaSistema es el tiempo de un pedido entre que entra a la cola de prioridad
+                //y sale de dicha cola. No tiene en cuenta el tiempo de preparacion del pedido por lo que es el mas adecuado
+                //para observar como se comportan las prioridades.
                 Duration esperaPedidoCola = Duration.between(pedido.tiempoEntraCola, pedido.tiempoSaleCola);
                 scheduler.setEsperaSistema(scheduler.getEsperaSistema().plus(esperaPedidoCola));
                 long mili = esperaPedidoCola.toMillis();
@@ -65,6 +67,9 @@ public class Barista implements Runnable{
                     scheduler.setEsperaProfe(scheduler.getEsperaProfe().plus(esperaColaProfe));
                     
                 }
+                //El tiempo de esperaTotal es el tiempo de un pedido entre que entra a la cola y se le entrega al cliente.
+                //tiene en cuenta el tiempo de preparacion del pedido, por lo que no es del todo representativo de como
+                //se comporta la prioridad.
                 Duration esperaPedidoTotal= Duration.between(pedido.tiempoEntraCola, pedido.tiempoEntrega);
                 scheduler.setEsperaTotal(scheduler.getEsperaTotal().plus(esperaPedidoTotal));
                 long seg = esperaPedidoTotal.toSeconds();
