@@ -1,8 +1,35 @@
-Pedido de BELTRAME Rol: PROFESOR Espera en la cola: 0 miliseg, Espera total:18segundos{ Expreso Mani_Japones Mani_Japones Agua Mani_Japones Agua }
-Pedido de PATRICIO Rol: PROFESOR Espera en la cola: 0 miliseg, Espera total:20segundos{ Milanesa Milanesa }
-Pedido de BRUNO Rol: ALUMNO Espera en la cola: 0 miliseg, Espera total:17segundos{ Milanesa Cortado Agua Agua Agua Cafe }
-Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 0 miliseg, Espera total:15segundos{ Mani_Japones Expreso Agua Expreso }
-Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 1987 miliseg, Espera total:5segundos{ Cortado }
-Pedido de BELTRAME Rol: PROFESOR Espera en la cola: 0 miliseg, Espera total:25segundos{ Sandwich Sandwich Milanesa }
-Pedido de BELTRAME Rol: PROFESOR Espera en la cola: 981 miliseg, Espera total:10segundos{ Expreso }
-Pedido de BRUNO Rol: ALUMNO Espera en la cola: 4980 miliseg, Espera total:6segundos{ Cafe }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 0 miliseg, Espera total:5segundos{ Agua Mani_Japones Agua }
+Pedido de BRUNO Rol: ALUMNO Espera en la cola: 0 miliseg, Espera total:21segundos{ Sandwich Mani_Japones Sandwich Mani_Japones }
+Pedido de BRUNO Rol: ALUMNO Espera en la cola: 0 miliseg, Espera total:17segundos{ Cortado Cortado Expreso Sandwich }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 0 miliseg, Espera total:25segundos{ Sandwich Sandwich Cafe Agua Milanesa Cortado }
+Pedido de PATRICIO Rol: PROFESOR Espera en la cola: 3990 miliseg, Espera total:7segundos{ Expreso }
+Pedido de PATRICIO Rol: PROFESOR Espera en la cola: 0 miliseg, Espera total:27segundos{ Cafe Cortado Sandwich Milanesa }
+Pedido de PATRICIO Rol: PROFESOR Espera en la cola: 10994 miliseg, Espera total:18segundos{ Cortado }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 43 miliseg, Espera total:21segundos{ Cortado Cortado Cortado Milanesa Expreso }
+Pedido de BELTRAME Rol: PROFESOR Espera en la cola: 2999 miliseg, Espera total:12segundos{ Agua Mani_Japones }
+Pedido de PATRICIO Rol: PROFESOR Espera en la cola: 9980 miliseg, Espera total:24segundos{ Cortado Mani_Japones Sandwich Cafe }
+Pedido de BRUNO Rol: ALUMNO Espera en la cola: 9027 miliseg, Espera total:23segundos{ Mani_Japones Cortado }
+Pedido de BELTRAME Rol: PROFESOR Espera en la cola: 2013 miliseg, Espera total:14segundos{ Expreso Cortado }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 2999 miliseg, Espera total:16segundos{ Cortado Expreso }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 20006 miliseg, Espera total:43segundos{ Milanesa Cortado Agua Expreso }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 13024 miliseg, Espera total:36segundos{ Cortado Milanesa }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 15035 miliseg, Espera total:29segundos{ Cafe Agua }
+Pedido de BRUNO Rol: ALUMNO Espera en la cola: 24004 miliseg, Espera total:37segundos{ Cafe Sandwich Mani_Japones Expreso }
+Pedido de BELTRAME Rol: PROFESOR Espera en la cola: 22999 miliseg, Espera total:38segundos{ Milanesa Cafe Cortado }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 23036 miliseg, Espera total:42segundos{ Sandwich Expreso Mani_Japones }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 16000 miliseg, Espera total:36segundos{ Cortado Sandwich Sandwich }
+Pedido de BRUNO Rol: ALUMNO Espera en la cola: 1052 miliseg, Espera total:10segundos{ Expreso }
+Pedido de BRUNO Rol: ALUMNO Espera en la cola: 19980 miliseg, Espera total:48segundos{ Cortado Sandwich Expreso Agua Milanesa Mani_Japones }
+Pedido de PATRICIO Rol: PROFESOR Espera en la cola: 30103 miliseg, Espera total:40segundos{ Mani_Japones Cafe }
+Pedido de BELTRAME Rol: PROFESOR Espera en la cola: 13071 miliseg, Espera total:39segundos{ Expreso Mani_Japones Milanesa Cafe }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 31050 miliseg, Espera total:43segundos{ Cafe Agua Expreso Sandwich Cortado }
+Pedido de BRUNO Rol: ALUMNO Espera en la cola: 33095 miliseg, Espera total:41segundos{ Mani_Japones }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 34108 miliseg, Espera total:55segundos{ Sandwich Cafe Cortado Expreso }
+Pedido de BELTRAME Rol: PROFESOR Espera en la cola: 24125 miliseg, Espera total:44segundos{ Milanesa Sandwich }
+Pedido de JOAQUIN Rol: ALUMNO Espera en la cola: 13094 miliseg, Espera total:33segundos{ Cortado Mani_Japones }
+Pedido de BRUNO Rol: ALUMNO Espera en la cola: 32102 miliseg, Espera total:62segundos{ Milanesa Cortado Expreso Cafe Cafe Cortado }
+-porcentaje de cafetera usada= 81.1705843640843
+-promedio espera en cola total= 13598.033333333333 miliseg 
+-promedio espera en cola profes=12027.8 miliseg 
+-promedio espera pedido total= 30.333333333333332 seg
+-pedidos que superan el umbral de espera(60s)= 0

@@ -37,7 +37,6 @@ public class Pedido implements Comparable<Pedido>{
         if(tieneSoloCafe()){
             bonuscafe = 100;
         }
-        //TEMPORAL, COPIE LO DEL PROFE
         prioridad = rol + cliente.getFidelidad() + bonuscafe + (espera*2);
         return prioridad;
     }
